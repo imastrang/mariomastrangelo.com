@@ -803,8 +803,8 @@ function fill(i){
   
   $('#pdpCode').textContent='';
   $('#pdpTitle').textContent=p.name;
-  const rows=p.title?[['Company',p.brand],['Role',p.title],['Focus',p.disc],['Type',p.type_],['Dates',p.years],['Location',p.where]]:[['Company',p.brand],['Role','Founder'],['Dates','Since 2019'],['Location','Portland, Oregon']];
-  $('#pdpCw').innerHTML=`<dl class="meta">${rows.filter(r=>r[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  const rows=p.title?[['Company',p.brand],['Role',p.title],['Focus',p.disc],['Type',p.type_],['Dates',p.years],['Location',p.where]]:[['Company',p.brand],['Role','Founder'],['Dates','Since 2019'],['Location','Portland, Oregon'],['Website','rainconsultingpdx.com']];
+  $('#pdpCw').innerHTML=`<dl class="meta">${rows.filter(r=>r[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${(k==='Website'||(k==='Company'&&v==='Rain Consulting'))?`<a class="rc" href="https://rainconsultingpdx.com" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</dd>`).join('')}</dl>`;
   
   $('#pdpStory').textContent=p.story;
   $('#pdpHl').innerHTML=p.hl.map(h=>`<li>${esc(h)}</li>`).join('');
