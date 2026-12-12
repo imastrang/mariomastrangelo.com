@@ -830,10 +830,17 @@ stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouc
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)fill(cur+(dx<0?1:-1))},{passive:true});
 stage.addEventListener('mouseleave',()=>{big.style.setProperty('--py','0deg');big.style.setProperty('--px','0deg')});
 
+/* ---------- always start at the top, keep the address clean ---------- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const toTop=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,left:0,behavior:'instant'})};
+toTop();addEventListener('load',toTop);addEventListener('pageshow',e=>{if(e.persisted)toTop()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id==='top'?document.body:document.getElementById(id);if(!t)return;e.preventDefault();if(id==='top')window.scrollTo({top:0,behavior:'smooth'});else t.scrollIntoView({behavior:'smooth'})});
+
 /* ---------- bag ---------- */
 let bag=[];
-try{bag=JSON.parse(localStorage.getItem('mm-bag')||'[]').filter(b=>ALL.some(p=>p.brand+'|'+p.name===b.id))}catch(e){bag=[]}
-function save(){try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}}
+try{localStorage.removeItem('mm-bag')}catch(e){}
+try{bag=JSON.parse(sessionStorage.getItem('mm-bag')||'[]').filter(b=>ALL.some(p=>p.brand+'|'+p.name===b.id))}catch(e){bag=[]}
+function save(){try{sessionStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}}
 const pid=p=>p.brand+'|'+p.name;
 function inBag(){return bag.find(b=>b.id===pid(ALL[cur]))}
 function syncAdd(){const b=inBag(),a=$('#add');
