@@ -118,6 +118,8 @@ h2{font-weight:850;font-stretch:68%;font-size:clamp(48px,6.4vw,92px);line-height
 .store{padding:110px 6vw;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:end}
 .store-copy p{font-size:19px;line-height:1.65;color:var(--soft);margin-top:20px;max-width:620px}
 .store-copy p:first-of-type{margin-top:28px}
+a.rc{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .2s}
+a.rc:hover,a.rc:focus-visible{text-decoration-color:currentColor}
 .links a{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);text-decoration:none;border-bottom:1.5px solid var(--orange);padding-bottom:3px}
 
 /* checkout */
@@ -457,7 +459,7 @@ section{scroll-margin-top:63px}
 <section class="hero" id="top">
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="hero-copy">
-    <p class="eyebrow">A Rain Consulting spinoff</p>
+    <p class="eyebrow">A <a class="rc" href="https://rainconsultingpdx.com" target="_blank" rel="noopener">Rain Consulting</a> spinoff</p>
     <h1>Every pair<br>is a <em>chapter.</em></h1>
     <p class="lede">I'm Mario Mastrangelo. Fifteen years in footwear across Clarks, Under Armour, Adidas, Columbia, and Nike including running a Made in USA boot plant in Tennessee. Pull a box off the wall to see the work behind it.</p>
     <div class="cta"><a class="btn primary" href="#wall">Shop the wall</a><a class="btn ghost" href="#checkout">Get in touch</a></div>
@@ -499,7 +501,7 @@ section{scroll-margin-top:63px}
   </div>
   <div class="store-copy">
     <p>I started costing shoes at Clarks, scaled new manufacturing methods at Under Armour, and ran a Made in USA boot plant in Knoxville as Interim General Manager. Since then I've led supply chain, logistics, and planning programs at Adidas, Columbia Sportswear, and Nike.</p>
-    <p>That mix is the point. I know how a shoe should be made, what it should cost, and where it should be built. I also know the systems and business operations behind it, from PLM and planning tools to the processes that connect product, supply chain, and the rest of the business. Rain Consulting is where I bring all of that to brands.</p>
+    <p>That mix is the point. I know how a shoe should be made, what it should cost, and where it should be built. I also know the systems and business operations behind it, from PLM and planning tools to the processes that connect product, supply chain, and the rest of the business. <a class="rc" href="https://rainconsultingpdx.com" target="_blank" rel="noopener">Rain Consulting</a> is where I bring all of that to brands.</p>
     <p class="links"><a href="https://www.linkedin.com/in/Mastrangelo1" target="_blank" rel="noopener">LinkedIn ↗</a></p>
   </div>
 </section>
