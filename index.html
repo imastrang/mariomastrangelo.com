@@ -895,14 +895,15 @@ $('#orderForm').addEventListener('submit',async e=>{
   if(note) msg+=`\n${note}\n`;
   msg+=`\nYou can reach me at ${em}.`;
   btn.disabled=true; btn.textContent='Placing order…';
-  let sent=false;
+  let sent=false, why='';
   try{
     const r=await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({_subject:`New order from the wall: ${name}${co?' ('+co+')':''}`,_template:'table',_captcha:'false',
         name,company:co||'Not given',email:em,bag:boxes.length?boxes.join(' | '):'Empty',message:note||'No message'})});
     const d=await r.json().catch(()=>({}));
     sent=r.ok&&String(d.success)==='true';
-  }catch(err){sent=false}
+    if(!sent){why=d.message||('HTTP '+r.status);console.warn('FormSubmit:',r.status,d)}
+  }catch(err){sent=false;why='Network error';console.warn('FormSubmit:',err)}
   btn.disabled=false; btn.textContent='Place order';
   $('#orderText').textContent=msg;
   $('#order h4').textContent=sent?'Order placed':'Order not sent';
@@ -911,7 +912,7 @@ $('#orderForm').addEventListener('submit',async e=>{
     acts=`<span class="addr">Thanks, ${esc(name)}. Your message is in my inbox and I'll reply to ${esc(em)}.</span>`;
     form.reset(); bag=[]; save(); renderBag(); toast('Order placed');
   }else{
-    acts=`<span class="addr" style="flex-basis:100%">Something went wrong sending this. Email it directly instead.</span><button class="btn primary" id="copyMsg">Copy message</button>`;
+    acts=`<span class="addr" style="flex-basis:100%">Something went wrong sending this. Email it directly instead.${why?`<br><small style="opacity:.7">${esc(why)}</small>`:''}</span><button class="btn primary" id="copyMsg">Copy message</button>`;
     if(CONFIG.email){acts+=`<a class="btn ghost" href="mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodeURIComponent('Order from the wall: '+name)}&body=${encodeURIComponent(msg)}">Open in email</a><span class="addr">${esc(CONFIG.email)}</span>`}
     if(CONFIG.linkedin){acts+=`<a class="btn ghost" href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`}
   }
