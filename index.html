@@ -915,6 +915,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 $('#featShoe').innerHTML=shoeSVG(FEATURED);
 const tick=['Rain Consulting','Nike','Columbia Sportswear','Adidas','Footwear Industries Tennessee','Under Armour','Clarks','Portland, Oregon'];
 $('#ticker').innerHTML=[...tick,...tick].map(t=>`<span>${esc(t.toUpperCase())}</span>`).join('');
+/* the banner waits at Rain Consulting and only starts moving once it is on screen and the curtain has lifted */
+(function(){const tk=$('#ticker'),t0=performance.now(),wait=3000;if(!('IntersectionObserver' in window))return;tk.style.animationPlayState='paused';
+  const go=()=>{tk.style.animationPlayState=''};
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();setTimeout(go,Math.max(0,wait-(performance.now()-t0)))}},{threshold:.6,rootMargin:'0px 0px -84px 0px'});o.observe(tk.parentNode)})();
 
 $('#rows').innerHTML=[0,1,2].map(r=>`<div class="bayrow">${BAYS.filter(b=>b.row===r).map(b=>`
   <div class="bay" style="--n:${b.pairs.length}">
