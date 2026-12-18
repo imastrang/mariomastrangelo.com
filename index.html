@@ -521,7 +521,7 @@ html.lux .slot.on .ledge{transform:none}
 html.lux .slot .shoe{transform:translateY(-16px);transition:transform .9s var(--ease) .12s}
 html.lux .slot.on .shoe{transform:none}
 .ledge::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s var(--ease)}
-.slot.hv .ledge::after,.slot:focus-visible .ledge::after,.featured.hv .ledge::after,.featured:focus-visible .ledge::after{transform:scaleX(1);transform-origin:0 50%}
+.slot.hv .ledge::after,.slot:focus-visible .ledge::after{transform:scaleX(1);transform-origin:0 50%}
 /* brand names widen slightly when you are in their aisle (variable font width axis) */
 .bay-sign span{transition:font-stretch .7s var(--ease)}
 .bay:has(.slot.hv) .bay-sign span{font-stretch:90%}
@@ -530,23 +530,26 @@ html.lux .slot.on .shoe{transform:none}
 .btn,.place,.add{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
 .btn.primary:hover,.place:hover:not(:disabled),.add:not(.in):hover{background:var(--ink)}
 
-/* featured box behaves like the boxes on the wall: sits on a shelf edge, same label, same hover */
-.feat-tile{flex-direction:column}
+/* featured box behaves like the boxes on the wall: label on white inside the tile, same hover, name widens like the aisle names */
+.feat-tile{flex-direction:column;padding-bottom:clamp(40px,11%,58px)}
 .feat-float{animation:none}
 .feat-shoe .gs{display:inline}
-.feat-tile .ledge{flex:none}
 .featured.hv .feat-shoe svg .lid,.featured:focus-visible .feat-shoe svg .lid{transform:translateY(-12px)}
 .feat-shoe svg .lid{transition:transform .35s ease}
-.feat-name{display:block;text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:0 2px}
-.feat-name .tb{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--soft)}
+.feat-tile .feat-name{position:absolute;left:18px;right:18px;bottom:14px;margin:0;padding:0;display:block;text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.feat-name .tb{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--mute)}
 .feat-name .q{color:var(--orange);opacity:0;transition:opacity .25s}
-.feat-name b{font-family:var(--disp);font-weight:850;font-stretch:75%;letter-spacing:.01em;line-height:1.05;margin-top:5px;transition:color .2s}
-.featured.hv .feat-name b,.featured:focus-visible .feat-name b{color:var(--orange)}
+.feat-name b{font-family:var(--disp);font-weight:850;font-stretch:68%;letter-spacing:.01em;line-height:1.05;margin-top:5px;transition:color .2s,font-stretch .7s var(--ease)}
+.featured.hv .feat-name b,.featured:focus-visible .feat-name b{color:var(--orange);font-stretch:90%}
 .featured.hv .feat-name .q,.featured:focus-visible .feat-name .q{opacity:1}
 @media(hover:none){.feat-name .q{opacity:1}}
+@media(max-width:700px){.feat-tile .feat-name{left:10px;right:10px;bottom:8px;font-size:9.5px}.feat-tile{padding-bottom:34px}}
 
 /* text links: one hover everywhere, a 2px lift and a color change */
 footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--orange)}
+/* links read as links at rest: solid underline in the text color */
+a.rc{text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.eyebrow a.rc{font-weight:600}
 a.rc,.links a,footer a,.empty a{display:inline-block;transition:color .3s ease,transform .35s var(--ease),text-decoration-color .3s ease,border-color .3s ease}
 a.rc:hover,a.rc:focus-visible,.links a:hover,.links a:focus-visible,footer a:hover,footer a:focus-visible,.empty a:hover,.empty a:focus-visible{color:var(--lh,var(--orange));transform:translateY(-2px);text-decoration-color:currentColor;border-color:currentColor}
 .eyebrow a,.empty a,.store .links a{--lh:var(--ink)}
@@ -590,9 +593,8 @@ html.lux .pdp-body.lx-go>:nth-child(6){animation-delay:.34s}
   <div class="pedestal-wrap">
     <button class="featured" id="featured" aria-label="View featured pair: Rain Consulting">
       <span class="feat-tag">Featured drop</span>
-      <div class="feat-tile"><div class="feat-float"><div class="feat-shoe" id="featShoe"></div></div><div class="ledge"></div></div>
+      <div class="feat-tile"><div class="feat-float"><div class="feat-shoe" id="featShoe"></div></div><span class="feat-name"><span class="tb"><span>Since 2019</span><span class="q">View +</span></span><b>Rain Consulting</b></span></div>
       <div class="pedestal"></div>
-      <span class="feat-name"><span class="tb"><span>Since 2019</span><span class="q">View +</span></span><b>Rain Consulting</b></span>
     </button>
   </div>
 </section>
