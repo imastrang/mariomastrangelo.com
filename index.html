@@ -488,12 +488,11 @@ html.lx-seen .lx-curtain{display:none}
 @keyframes lxRise{from{opacity:0;transform:translateY(22px)}}
 @keyframes lxTile{from{opacity:0;transform:translateY(44px) scale(.94)}}
 
-/* hero stays put while the store slides up over it */
 .feat-tile{box-shadow:0 50px 90px -40px rgba(17,18,20,.45)}
-.ticker,.wall-sec,.store,.checkout,footer{position:relative;z-index:1}
-html.lx-pin .hero{position:sticky;top:0;z-index:0}
-html.lx-pin .hero-copy{transform:translate3d(0,calc(var(--hp,0)*-60px),0);opacity:calc(1 - var(--hp,0)*1.4)}
-html.lx-pin .featured{transform:translate3d(0,calc(var(--hp,0)*-110px),0) scale(calc(1 - var(--hp,0)*.07))}
+
+/* drawer box never outgrows its stage, at any window width */
+.stage .flt{max-width:450px}
+@media(max-width:700px){.stage .flt{max-width:360px}}
 
 /* section rail, wide screens only */
 .lx-rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
@@ -1048,7 +1047,7 @@ $('#orderForm').addEventListener('submit',async e=>{
   /* progress line, glass header, ticker that speeds up with the scroll */
   const prog=q('.lx-prog'), top=q('.top'), track=q('#ticker');
   let lastY=scrollY, boost=0, spinning=false, tAnim=null, queued=false;
-  function paint(){queued=false;const max=root.scrollHeight-innerHeight;if(pinned)hero.style.setProperty('--hp',Math.min(1,scrollY/hero.offsetHeight).toFixed(3));let act=0;secs.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<innerHeight*.5)act=i+1});rail.forEach((a,i)=>a.classList.toggle('on',i===act));prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(4)+')';top.classList.toggle('scrolled',scrollY>24)}
+  function paint(){queued=false;const max=root.scrollHeight-innerHeight;let act=0;secs.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<innerHeight*.5)act=i+1});rail.forEach((a,i)=>a.classList.toggle('on',i===act));prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(4)+')';top.classList.toggle('scrolled',scrollY>24)}
   function spin(){boost*=.92;if(tAnim)tAnim.playbackRate=1+boost;if(boost>.02)requestAnimationFrame(spin);else{spinning=false;if(tAnim)tAnim.playbackRate=1}}
   addEventListener('scroll',()=>{
     const y=scrollY;boost=Math.min(7,boost+Math.abs(y-lastY)/45);lastY=y;
@@ -1056,12 +1055,11 @@ $('#orderForm').addEventListener('submit',async e=>{
     if(!spinning){spinning=true;requestAnimationFrame(spin)}
     if(!queued){queued=true;requestAnimationFrame(paint)}
   },{passive:true});
-  const hero=q('.hero'), secs=['#wall','#store','#checkout'].map(q);let pinned=false;
+  const secs=['#wall','#store','#checkout'].map(q);
   const railEl=document.createElement('nav');railEl.className='lx-rail';railEl.setAttribute('aria-label','Sections');
   railEl.innerHTML=[['top','Home'],['wall','The Wall'],['store','About'],['checkout','Contact']].map(x=>'<a href="#'+x[0]+'"><span>'+x[1]+'</span></a>').join('');
   document.body.appendChild(railEl);const rail=[...railEl.children];
-  const pin=()=>{pinned=hero.offsetHeight<=innerHeight+2;root.classList.toggle('lx-pin',pinned);paint()};
-  addEventListener('resize',pin);pin();
+  addEventListener('resize',paint);paint();
 
   /* mono labels print themselves in */
   function scramble(el){const t=el.textContent,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',n=16;let f=0;(function step(){f++;el.textContent=[...t].map((c,i)=>c===' '||i<t.length*f/n?c:ch[Math.random()*36|0]).join('');if(f<n)setTimeout(step,40);else el.textContent=t})()}
