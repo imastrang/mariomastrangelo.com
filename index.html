@@ -528,11 +528,10 @@ html.lux .slot.on .shoe{transform:none}
 .bay-sign span{transition:font-stretch .7s var(--ease)}
 .bay:has(.slot.hv) .bay-sign span{font-stretch:90%}
 
-/* buttons: light sweep, magnetic pull */
+/* buttons: light sweep */
 .btn.primary,.place,.add{position:relative;overflow:hidden}
 .btn.primary::after,.place::after,.add::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);pointer-events:none}
 .btn.primary:hover::after,.place:hover::after,.add:hover::after{left:125%;transition:left .8s var(--ease)}
-html.lux .cta .btn,html.lux .bag-btn{transition:background .2s,border-color .2s,color .2s,transform .5s var(--ease)}
 
 /* drawer: deeper veil, content arrives in sequence */
 .veil{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
@@ -1034,7 +1033,8 @@ $('#orderForm').addEventListener('submit',async e=>{
 (function(){
   /* box hover follows whatever is under the pointer, also when the page scrolls beneath a still mouse */
   let px=-1,py=-1,hv=null;
-  const setHv=()=>{const el=px<0?null:document.elementFromPoint(px,py),sl=el&&el.closest?el.closest('.slot'):null;if(sl!==hv){if(hv)hv.classList.remove('hv');if(sl)sl.classList.add('hv');hv=sl}};
+  const setHv=()=>{const el=px<0?null:document.elementFromPoint(px,py),sh=el&&el.closest?el.closest('.slot .shoe'):null,
+      sl=sh&&el!==sh&&el.tagName.toLowerCase()!=='svg'&&!el.classList.contains('gs')?sh.closest('.slot'):null; /* only the drawn box counts, not the space around it or its label */if(sl!==hv){if(hv)hv.classList.remove('hv');if(sl)sl.classList.add('hv');hv=sl}};
   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;setHv()},{passive:true});
   addEventListener('scroll',setHv,{passive:true,capture:true});
   document.documentElement.addEventListener('pointerleave',()=>{px=-1;setHv()});
@@ -1042,7 +1042,6 @@ $('#orderForm').addEventListener('submit',async e=>{
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
   const root=document.documentElement, q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
   root.classList.add('lux');
-  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
   /* progress line, glass header, ticker that speeds up with the scroll */
   const prog=q('.lx-prog'), top=q('.top'), track=q('#ticker');
@@ -1091,14 +1090,6 @@ $('#orderForm').addEventListener('submit',async e=>{
     c.style.cssText='display:block;width:100%;height:auto';g.appendChild(c);document.body.appendChild(g);
     const dx=b.left+b.width/2-(a.left+a.width/2), dy=b.top+b.height/2-(a.top+a.height/2);
     g.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.45+'px,'+(dy*.45-50)+'px) scale(.5)',opacity:1,offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.06)',opacity:.2}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>g.remove();
-  });
-
-  if(!fine)return;
-
-  /* magnetic buttons */
-  qa('.cta .btn,.bag-btn').forEach(b=>{
-    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'});
-    b.addEventListener('pointerleave',()=>{b.style.transform=''});
   });
 })();
 </script>
