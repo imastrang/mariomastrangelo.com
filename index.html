@@ -529,14 +529,7 @@ html.lux .pdp-body.lx-go>:nth-child(4){animation-delay:.22s}
 html.lux .pdp-body.lx-go>:nth-child(5){animation-delay:.28s}
 html.lux .pdp-body.lx-go>:nth-child(6){animation-delay:.34s}
 
-/* cursor companion, mouse only */
-.lx-cur{position:fixed;left:0;top:0;z-index:250;pointer-events:none;opacity:0;transition:opacity .3s}
-.lx-cur.on{opacity:1}
-.lx-cur span{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(17,18,20,.5);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:transparent;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .25s,border-color .25s,color .2s}
-.lx-cur.big span{width:66px;height:66px;margin:-33px 0 0 -33px;background:var(--orange);border-color:var(--orange);color:#fff}
-.lx-cur.dot span{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--ink);border-color:var(--ink)}
-
-@media(prefers-reduced-motion:reduce){.lx-curtain,.lx-cur,.lx-prog{display:none}}
+@media(prefers-reduced-motion:reduce){.lx-curtain,.lx-prog{display:none}}
 </style>
 <script>try{if(sessionStorage.getItem("lx-seen"))document.documentElement.classList.add("lx-seen");else sessionStorage.setItem("lx-seen","1")}catch(e){}</script>
 </head>
@@ -871,7 +864,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- render ---------- */
 $('#featShoe').innerHTML=shoeSVG(FEATURED);
-const tick=['Clarks','Under Armour','Footwear Industries Tennessee','Adidas','Columbia Sportswear','Nike','Rain Consulting','Portland, Oregon'];
+const tick=['Rain Consulting','Nike','Columbia Sportswear','Adidas','Footwear Industries Tennessee','Under Armour','Clarks','Portland, Oregon'];
 $('#ticker').innerHTML=[...tick,...tick].map(t=>`<span>${esc(t.toUpperCase())}</span>`).join('');
 
 $('#rows').innerHTML=[0,1,2].map(r=>`<div class="bayrow">${BAYS.filter(b=>b.row===r).map(b=>`
@@ -1069,22 +1062,6 @@ $('#orderForm').addEventListener('submit',async e=>{
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'});
     b.addEventListener('pointerleave',()=>{b.style.transform=''});
   });
-
-  /* cursor companion */
-  const cur=document.createElement('div');cur.className='lx-cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<span>Open</span>';document.body.appendChild(cur);
-  let cx=0,cy=0,tx=0,ty=0,shown=false,moving=false;
-  function follow(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';
-    if(Math.abs(tx-cx)+Math.abs(ty-cy)>.2)requestAnimationFrame(follow);else moving=false}
-  addEventListener('pointermove',e=>{
-    if(e.pointerType&&e.pointerType!=='mouse')return;
-    tx=e.clientX;ty=e.clientY;if(!shown){shown=true;cx=tx;cy=ty}
-    cur.classList.add('on');
-    const el=e.target.closest?e.target:null, box=el&&el.closest('.slot,.featured');
-    cur.classList.toggle('big',!!box);
-    cur.classList.toggle('dot',!box&&!!(el&&el.closest('a,button,input,textarea,label')));
-    if(!moving){moving=true;requestAnimationFrame(follow)}
-  },{passive:true});
-  document.documentElement.addEventListener('mouseleave',()=>cur.classList.remove('on'));
 })();
 </script>
 </body>
