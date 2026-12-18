@@ -530,6 +530,15 @@ html.lux .slot.on .shoe{transform:none}
 .btn,.place,.add{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
 .btn.primary:hover,.place:hover:not(:disabled),.add:not(.in):hover{background:var(--ink)}
 
+/* text links: one hover everywhere, a 2px lift and a color change */
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--orange)}
+a.rc,.links a,footer a,.empty a{display:inline-block;transition:color .3s ease,transform .35s var(--ease),text-decoration-color .3s ease,border-color .3s ease}
+a.rc:hover,a.rc:focus-visible,.links a:hover,.links a:focus-visible,footer a:hover,footer a:focus-visible,.empty a:hover,.empty a:focus-visible{color:var(--lh,var(--orange));transform:translateY(-2px);text-decoration-color:currentColor;border-color:currentColor}
+.eyebrow a,.empty a,.store .links a{--lh:var(--ink)}
+.store a.rc{--lh:#fff}
+.top nav a{transition:color .3s ease,transform .35s var(--ease)}
+.top nav a:hover{transform:translateY(-2px)}
+
 /* drawer: deeper veil, content arrives in sequence */
 .veil{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
 .pdp,.pdp.open{transition-timing-function:var(--ease),linear;transition-duration:.6s,0s}
@@ -629,7 +638,7 @@ html.lux .pdp-body.lx-go>:nth-child(6){animation-delay:.34s}
   </div>
 </section>
 
-<footer><span>Mastrangelo · A <a href="https://rainconsultingpdx.com" style="color:#fff;text-decoration:none;border-bottom:1px solid var(--orange)">Rain Consulting</a> spinoff</span><span>Portland, Oregon · 2026</span></footer>
+<footer><span>Mastrangelo · A <a href="https://rainconsultingpdx.com" target="_blank" rel="noopener">Rain Consulting</a> spinoff</span><span>Portland, Oregon · 2026</span></footer>
 
 <div class="veil" id="veil"></div>
 <aside class="pdp" id="pdp" role="dialog" aria-modal="true" aria-labelledby="pdpTitle" aria-hidden="true">
