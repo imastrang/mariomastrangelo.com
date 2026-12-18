@@ -528,9 +528,9 @@ html.lux .slot.on .shoe{transform:none}
 .bay-sign span{transition:font-stretch .7s var(--ease)}
 .bay:has(.slot.hv) .bay-sign span{font-stretch:90%}
 
-/* buttons: on hover, black fills in slowly from the left */
-.btn.primary,.place,.add:not(.in){background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .8s cubic-bezier(.65,0,.35,1),background-color .25s}
-.btn.primary:hover,.place:hover:not(:disabled),.add:not(.in):hover{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:100% 100%;background-color:var(--orange)}
+/* buttons: one simple hover everywhere, a soft fade to black */
+.btn,.place,.add{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+.btn.primary:hover,.place:hover:not(:disabled),.add:not(.in):hover{background:var(--ink)}
 
 /* drawer: deeper veil, content arrives in sequence */
 .veil{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
