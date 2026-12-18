@@ -528,10 +528,9 @@ html.lux .slot.on .shoe{transform:none}
 .bay-sign span{transition:font-stretch .7s var(--ease)}
 .bay:has(.slot.hv) .bay-sign span{font-stretch:90%}
 
-/* buttons: light sweep */
-.btn.primary,.place,.add{position:relative;overflow:hidden}
-.btn.primary::after,.place::after,.add::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);pointer-events:none}
-.btn.primary:hover::after,.place:hover::after,.add:hover::after{left:125%;transition:left .8s var(--ease)}
+/* buttons: on hover, black fills in slowly from the left */
+.btn.primary,.place,.add:not(.in){background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .8s cubic-bezier(.65,0,.35,1),background-color .25s}
+.btn.primary:hover,.place:hover:not(:disabled),.add:not(.in):hover{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:100% 100%;background-color:var(--orange)}
 
 /* drawer: deeper veil, content arrives in sequence */
 .veil{backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
