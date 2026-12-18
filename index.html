@@ -67,7 +67,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .featured::before{content:"";position:absolute;top:-40px;left:50%;width:78%;height:92%;transform:translateX(-50%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(rgba(158,214,243,.45),rgba(158,214,243,0) 88%);filter:blur(8px);pointer-events:none}
 .feat-float{width:100%;position:relative;z-index:3;animation:float 6s ease-in-out infinite}
 .feat-shoe{transition:transform .5s ease}
-.featured:hover .feat-shoe,.featured:focus-visible .feat-shoe{transform:scale(1.04)}
+.featured.hv .feat-shoe,.featured:focus-visible .feat-shoe{transform:scale(1.04)}
 .feat-shoe svg{filter:none}
 .pedestal{width:64%;height:64px;margin-top:-44px;border-radius:50%;position:relative;z-index:2;background:radial-gradient(ellipse at 50% 40%,#ffffff,#e6ecf0 70%);box-shadow:inset 0 -2px 0 rgba(17,18,20,.06),0 0 80px rgba(158,214,243,.55)}
 .pedestal::after{content:"";position:absolute;left:0;right:0;top:32px;height:96px;z-index:-1;border-radius:0 0 50% 50%/0 0 26px 26px;background:linear-gradient(90deg,#dfe5ea,#ffffff 50%,#dfe5ea);box-shadow:0 30px 50px rgba(17,18,20,.12)}
@@ -75,7 +75,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .feat-name{margin-top:82px;text-align:center;position:relative;z-index:4}
 .feat-name b{display:block;font-weight:850;font-stretch:80%;font-size:26px;text-transform:uppercase;letter-spacing:.03em}
 .feat-name small{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
-.featured:hover .feat-name small{color:var(--orange)}
+.featured.hv .feat-name small{color:var(--orange)}
 
 /* ticker */
 .ticker{overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--ink)}
@@ -267,8 +267,8 @@ footer{padding:34px 6vw;display:flex;justify-content:space-between;flex-wrap:wra
 .bay .shoe{z-index:1}
 .feat-tile{background:var(--white)}
 .feat-tile .feat-float{width:78%}
-.featured:hover .feat-shoe{transform:none}
-.featured:hover .feat-shoe svg .lid,.featured:focus-visible .feat-shoe svg .lid{transform:translateY(-14px)}
+.featured.hv .feat-shoe{transform:none}
+.featured.hv .feat-shoe svg .lid,.featured:focus-visible .feat-shoe svg .lid{transform:translateY(-14px)}
 .feat-shoe svg .lid{transition:transform .4s ease}
 .stage{background:var(--sky-l)}
 .stage .big svg .lid{transform:translateY(-22px);transition:transform .5s ease .15s}
@@ -341,7 +341,7 @@ section{scroll-margin-top:63px}
 @keyframes breathe{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.6}}
 .feat-float,.stage .flt{will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
 .shoe svg .lsh,.feat-shoe svg .lsh{transition:opacity .25s ease}
-.slot.hv .shoe svg .lsh,.slot:focus-visible .shoe svg .lsh,.featured:hover .feat-shoe svg .lsh,.featured:focus-visible .feat-shoe svg .lsh,.stage .big svg .lsh{opacity:0}
+.slot.hv .shoe svg .lsh,.slot:focus-visible .shoe svg .lsh,.featured.hv .feat-shoe svg .lsh,.featured:focus-visible .feat-shoe svg .lsh,.stage .big svg .lsh{opacity:0}
 @media(min-width:701px) and (max-width:1020px){.top nav{position:static;transform:none;gap:18px}.top nav a{font-size:11px;letter-spacing:.1em}}
 @media(max-width:1200px){.bay-sign .full{display:none}.bay-sign .short{display:inline-block}}
 @media(max-width:1100px){.store,.checkout{grid-template-columns:1fr;gap:50px}}
@@ -521,7 +521,7 @@ html.lux .slot.on .ledge{transform:none}
 html.lux .slot .shoe{transform:translateY(-16px);transition:transform .9s var(--ease) .12s}
 html.lux .slot.on .shoe{transform:none}
 .ledge::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s var(--ease)}
-.slot.hv .ledge::after,.slot:focus-visible .ledge::after{transform:scaleX(1);transform-origin:0 50%}
+.slot.hv .ledge::after,.slot:focus-visible .ledge::after,.featured.hv .ledge::after,.featured:focus-visible .ledge::after{transform:scaleX(1);transform-origin:0 50%}
 /* brand names widen slightly when you are in their aisle (variable font width axis) */
 .bay-sign span{transition:font-stretch .7s var(--ease)}
 .bay:has(.slot.hv) .bay-sign span{font-stretch:90%}
@@ -529,6 +529,21 @@ html.lux .slot.on .shoe{transform:none}
 /* buttons: one simple hover everywhere, a soft fade to black */
 .btn,.place,.add{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
 .btn.primary:hover,.place:hover:not(:disabled),.add:not(.in):hover{background:var(--ink)}
+
+/* featured box behaves like the boxes on the wall: sits on a shelf edge, same label, same hover */
+.feat-tile{flex-direction:column}
+.feat-float{animation:none}
+.feat-shoe .gs{display:inline}
+.feat-tile .ledge{flex:none}
+.featured.hv .feat-shoe svg .lid,.featured:focus-visible .feat-shoe svg .lid{transform:translateY(-12px)}
+.feat-shoe svg .lid{transition:transform .35s ease}
+.feat-name{display:block;text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:0 2px}
+.feat-name .tb{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--soft)}
+.feat-name .q{color:var(--orange);opacity:0;transition:opacity .25s}
+.feat-name b{font-family:var(--disp);font-weight:850;font-stretch:75%;letter-spacing:.01em;line-height:1.05;margin-top:5px;transition:color .2s}
+.featured.hv .feat-name b,.featured:focus-visible .feat-name b{color:var(--orange)}
+.featured.hv .feat-name .q,.featured:focus-visible .feat-name .q{opacity:1}
+@media(hover:none){.feat-name .q{opacity:1}}
 
 /* text links: one hover everywhere, a 2px lift and a color change */
 footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--orange)}
@@ -575,9 +590,9 @@ html.lux .pdp-body.lx-go>:nth-child(6){animation-delay:.34s}
   <div class="pedestal-wrap">
     <button class="featured" id="featured" aria-label="View featured pair: Rain Consulting">
       <span class="feat-tag">Featured drop</span>
-      <div class="feat-tile"><div class="feat-float"><div class="feat-shoe" id="featShoe"></div></div><div class="ground"></div></div>
+      <div class="feat-tile"><div class="feat-float"><div class="feat-shoe" id="featShoe"></div></div><div class="ledge"></div></div>
       <div class="pedestal"></div>
-      <span class="feat-name"><b>Rain Consulting</b><small>View →</small></span>
+      <span class="feat-name"><span class="tb"><span>Since 2019</span><span class="q">View +</span></span><b>Rain Consulting</b></span>
     </button>
   </div>
 </section>
@@ -1038,8 +1053,8 @@ $('#orderForm').addEventListener('submit',async e=>{
 (function(){
   /* box hover follows whatever is under the pointer, also when the page scrolls beneath a still mouse */
   let px=-1,py=-1,hv=null;
-  const setHv=()=>{const el=px<0?null:document.elementFromPoint(px,py),sh=el&&el.closest?el.closest('.slot .shoe'):null,
-      sl=sh&&el!==sh&&el.tagName.toLowerCase()!=='svg'&&!el.classList.contains('gs')?sh.closest('.slot'):null; /* only the drawn box counts, not the space around it or its label */if(sl!==hv){if(hv)hv.classList.remove('hv');if(sl)sl.classList.add('hv');hv=sl}};
+  const setHv=()=>{const el=px<0?null:document.elementFromPoint(px,py),sh=el&&el.closest?el.closest('.slot .shoe,.feat-shoe'):null,
+      sl=sh&&el!==sh&&el.tagName.toLowerCase()!=='svg'&&!el.classList.contains('gs')?sh.closest('.slot,.featured'):null; /* only the drawn box counts, not the space around it or its label */if(sl!==hv){if(hv)hv.classList.remove('hv');if(sl)sl.classList.add('hv');hv=sl}};
   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;setHv()},{passive:true});
   addEventListener('scroll',setHv,{passive:true,capture:true});
   document.documentElement.addEventListener('pointerleave',()=>{px=-1;setHv()});
