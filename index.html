@@ -492,15 +492,6 @@ body::after{content:"";position:fixed;inset:0;z-index:240;pointer-events:none;op
 .stage .flt{max-width:450px}
 @media(max-width:700px){.stage .flt{max-width:360px}}
 
-/* section rail, wide screens only */
-.lx-rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
-.lx-rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:3px 0}
-.lx-rail a span{opacity:0;transform:translateX(6px);background:var(--white);padding:4px 7px;transition:opacity .3s,transform .4s var(--ease)}
-.lx-rail a::after{content:"";width:12px;height:1.5px;background:var(--ink);opacity:.35;transition:width .45s var(--ease),opacity .3s}
-.lx-rail a.on::after{width:28px;opacity:1}
-.lx-rail:hover a span,.lx-rail a:focus-visible span{opacity:1;transform:none}
-@media(max-width:1199px){.lx-rail{display:none}}
-
 /* header: clear over the hero, glass after scroll */
 .top{transition:background .4s,border-color .4s,box-shadow .4s}
 html.lux .top:not(.scrolled){background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1084,14 +1075,10 @@ $('#orderForm').addEventListener('submit',async e=>{
   /* progress line and glass header */
   const prog=q('.lx-prog'), top=q('.top');
   let queued=false;
-  function paint(){queued=false;const max=root.scrollHeight-innerHeight;let act=0;secs.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<innerHeight*.5)act=i+1});rail.forEach((a,i)=>a.classList.toggle('on',i===act));prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(4)+')';top.classList.toggle('scrolled',scrollY>24)}
+  function paint(){queued=false;const max=root.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(4)+')';top.classList.toggle('scrolled',scrollY>24)}
   addEventListener('scroll',()=>{
     if(!queued){queued=true;requestAnimationFrame(paint)}
   },{passive:true});
-  const secs=['#wall','#store','#checkout'].map(q);
-  const railEl=document.createElement('nav');railEl.className='lx-rail';railEl.setAttribute('aria-label','Sections');
-  railEl.innerHTML=[['top','Home'],['wall','The Wall'],['store','About'],['checkout','Contact']].map(x=>'<a href="#'+x[0]+'"><span>'+x[1]+'</span></a>').join('');
-  document.body.appendChild(railEl);const rail=[...railEl.children];
   addEventListener('resize',paint);paint();
 
   /* mono labels print themselves in */
